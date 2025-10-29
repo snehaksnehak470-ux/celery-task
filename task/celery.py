@@ -13,7 +13,7 @@ app.conf.beat_schedule = {
     'add-every-30-seconds': {
         'task': 'app.tasks.add',   
         'schedule': timedelta(seconds=30),  
-        'args': (5, 7),            
+        'args': (5, 8),            
     },
 }
 
