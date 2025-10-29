@@ -8,12 +8,12 @@ app = Celery('task')
 app.config_from_object('django.conf:settings', namespace='CELERY')
 app.autodiscover_tasks()
 
-# ✅ Add beat schedule here
+# Add beat schedule here
 app.conf.beat_schedule = {
     'add-every-30-seconds': {
         'task': 'app.tasks.add',   
-        'schedule': timedelta(seconds=30),  
-        'args': (5, 8),            
+        'schedule': timedelta(seconds=10),  
+        'args': (5, 9),            
     },
 }
 

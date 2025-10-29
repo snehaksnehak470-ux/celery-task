@@ -11,22 +11,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 🧱 Step 1: Checkout the repository
+      # Step 1: Checkout the repository
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # 🧰 Step 2: Set up Docker Buildx (for multi-platform builds)
+      #  Step 2: Set up Docker Buildx (for multi-platform builds)
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      # 🔐 Step 3: Log in to Docker Hub (store secrets in GitHub)
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      # 🏗️ Step 4: Build and push the Docker images
       - name: Build and push web image
         uses: docker/build-push-action@v6
         with:
