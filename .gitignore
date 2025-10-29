@@ -1,0 +1,6 @@
+# Virtual environments
+venv/
+
+*.pyc
+*.sqlite3
+db.sqlite3
